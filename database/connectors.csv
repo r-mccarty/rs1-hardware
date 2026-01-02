@@ -1,0 +1,9 @@
+IPN,Description,Manufacturer,MPN,LCSC,Pins,Pitch,Category
+CON-001-0001,USB Type-C 16P SMD Receptacle,Korean Hroparts,TYPE-C-31-M-12,C165948,16,0.5mm,USB
+CON-002-0001,FPC Connector 24P 0.5mm Bottom,Amphenol,F52R-24S-0.5SH,C262667,24,0.5mm,FPC
+CON-002-0002,FPC Connector 30P 0.5mm Bottom,Amphenol,F52R-30S-0.5SH,C262668,30,0.5mm,FPC
+CON-003-0001,RJ45 100Base-T with Magnetics,Hanrun,HR911105A,C12074,8,2.54mm,Ethernet
+CON-004-0001,JST SH 4P Horizontal SMD,JST,SM04B-SRSS-TB,C160404,4,1.0mm,Wire-to-Board
+CON-004-0002,JST SH 6P Horizontal SMD,JST,SM06B-SRSS-TB,C160406,6,1.0mm,Wire-to-Board
+CON-005-0001,Header 2x5 1.27mm SMD,Samtec,FTSH-105-01-F-DV-K,C2906863,10,1.27mm,Debug
+CON-006-0001,Test Point Loop 1.5mm,Keystone,5000,C238127,1,-,TestPoint

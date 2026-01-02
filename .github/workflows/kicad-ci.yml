@@ -1,0 +1,113 @@
+name: KiCad CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'boards/**'
+      - 'fixtures/**'
+      - 'database/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'boards/**'
+      - 'fixtures/**'
+      - 'database/**'
+  workflow_dispatch:
+
+jobs:
+  drc-erc:
+    name: DRC/ERC Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install KiCad
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-8.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad
+
+      - name: Run ERC on RS-1 Main Board
+        run: |
+          kicad-cli sch erc \
+            --exit-code-violations \
+            boards/rs1-main/rs1-main.kicad_sch
+
+      - name: Run DRC on RS-1 Main Board
+        run: |
+          kicad-cli pcb drc \
+            --exit-code-violations \
+            boards/rs1-main/rs1-main.kicad_pcb
+        continue-on-error: true  # Board may not have PCB layout yet
+
+      - name: Run ERC on Test Fixture
+        run: |
+          kicad-cli sch erc \
+            --exit-code-violations \
+            fixtures/test-jig/test-jig.kicad_sch
+
+  build-database:
+    name: Build Parts Database
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build SQLite Database
+        run: |
+          python scripts/build-database.py --database-dir database
+
+      - name: Upload Database Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: parts-database
+          path: database/parts.sqlite3
+
+  generate-outputs:
+    name: Generate Manufacturing Outputs
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install KiCad
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-8.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad
+
+      - name: Generate Gerbers
+        run: |
+          mkdir -p outputs/gerbers
+          kicad-cli pcb export gerbers \
+            --output outputs/gerbers/ \
+            boards/rs1-main/rs1-main.kicad_pcb || true
+
+      - name: Generate Drill Files
+        run: |
+          kicad-cli pcb export drill \
+            --output outputs/gerbers/ \
+            boards/rs1-main/rs1-main.kicad_pcb || true
+
+      - name: Generate Schematic PDF
+        run: |
+          kicad-cli sch export pdf \
+            --output outputs/rs1-main-schematic.pdf \
+            boards/rs1-main/rs1-main.kicad_sch
+
+      - name: Upload Manufacturing Outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufacturing-outputs
+          path: outputs/

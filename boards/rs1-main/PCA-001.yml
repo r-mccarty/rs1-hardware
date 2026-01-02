@@ -1,0 +1,48 @@
+# gitplm release configuration for RS-1 Main Board
+# Usage: gitplm -release PCA-001-0001
+
+# Copy design files to release directory
+copy:
+  - rs1-main.kicad_pro
+  - rs1-main.kicad_sch
+  - rs1-main.kicad_pcb
+
+# Hooks for generating manufacturing outputs
+hooks:
+  # Generate Gerbers
+  - name: gerbers
+    command: |
+      kicad-cli pcb export gerbers \
+        --output "{{ .RelDir }}/gerbers/" \
+        "{{ .SrcDir }}/rs1-main.kicad_pcb"
+
+  # Generate drill files
+  - name: drill
+    command: |
+      kicad-cli pcb export drill \
+        --output "{{ .RelDir }}/gerbers/" \
+        "{{ .SrcDir }}/rs1-main.kicad_pcb"
+
+  # Generate JLCPCB-format position file
+  - name: position
+    command: |
+      kicad-cli pcb export pos \
+        --output "{{ .RelDir }}/rs1-main-cpl.csv" \
+        --format csv \
+        --units mm \
+        "{{ .SrcDir }}/rs1-main.kicad_pcb"
+
+  # Generate BOM
+  - name: bom
+    command: |
+      python ../../scripts/generate-jlcpcb-bom.py \
+        "{{ .SrcDir }}" \
+        "{{ .RelDir }}/rs1-main-bom.csv"
+
+# Required files that must exist after release
+required:
+  - gerbers/rs1-main-F_Cu.gbr
+  - gerbers/rs1-main-B_Cu.gbr
+  - gerbers/rs1-main-Edge_Cuts.gbr
+  - rs1-main-bom.csv
+  - rs1-main-cpl.csv

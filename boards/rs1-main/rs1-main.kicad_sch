@@ -1,0 +1,75 @@
+(kicad_sch
+  (version 20231120)
+  (generator "eeschema")
+  (generator_version "8.0")
+  (uuid "a0000000-0000-0000-0000-000000000001")
+  (paper "A3")
+  (title_block
+    (title "RS-1 Main Board")
+    (date "2025-01-02")
+    (rev "0.1")
+    (company "OpticWorks")
+    (comment 1 "RoomSense One - Vision/Radar Sensor Fusion")
+    (comment 2 "RV1106G3 + SC3336 + LD2450")
+  )
+  (lib_symbols)
+  (text "RS-1 MAIN BOARD\n\nBlock Diagram:\n\n+--------+     +----------+     +---------+\n| USB-C  |---->| Power    |---->| 5V Rail |\n| Input  |     | Path     |     | 3.3V    |\n+--------+     +----------+     | 1.8V    |\n                                +---------+\n                                     |\n                                     v\n+----------+    MIPI     +------------+\n| SC3336   |------------>| RV1106G3   |\n| Camera   |    CSI-2    | SoC        |\n+----------+             |            |\n                         | - ARM A7   |\n+----------+    UART     | - NPU 1T   |\n| LD2450   |------------>| - ISP      |\n| Radar   |              | - DDR3     |\n+----------+             +------------+\n                              |\n                              v\n                         +----------+\n                         | Ethernet |\n                         | 100Base-T|\n                         +----------+"
+    (exclude_from_sim no)
+    (at 50 50)
+    (effects
+      (font
+        (size 2 2)
+      )
+      (justify left)
+    )
+    (uuid "b0000000-0000-0000-0000-000000000001")
+  )
+  (text "POWER SECTION"
+    (exclude_from_sim no)
+    (at 50 130)
+    (effects
+      (font
+        (size 3 3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "c0000000-0000-0000-0000-000000000001")
+  )
+  (text "SOC SECTION"
+    (exclude_from_sim no)
+    (at 150 130)
+    (effects
+      (font
+        (size 3 3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "d0000000-0000-0000-0000-000000000001")
+  )
+  (text "SENSORS SECTION"
+    (exclude_from_sim no)
+    (at 250 130)
+    (effects
+      (font
+        (size 3 3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "e0000000-0000-0000-0000-000000000001")
+  )
+  (text "CONNECTIVITY SECTION"
+    (exclude_from_sim no)
+    (at 50 200)
+    (effects
+      (font
+        (size 3 3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "f0000000-0000-0000-0000-000000000001")
+  )
+)

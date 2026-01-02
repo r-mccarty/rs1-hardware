@@ -1,0 +1,24 @@
+# gitplm release configuration for RS-1 Test Fixture
+# Usage: gitplm -release FIX-001-0001
+
+copy:
+  - test-jig.kicad_pro
+  - test-jig.kicad_sch
+  - test-jig.kicad_pcb
+
+hooks:
+  - name: gerbers
+    command: |
+      kicad-cli pcb export gerbers \
+        --output "{{ .RelDir }}/gerbers/" \
+        "{{ .SrcDir }}/test-jig.kicad_pcb"
+
+  - name: drill
+    command: |
+      kicad-cli pcb export drill \
+        --output "{{ .RelDir }}/gerbers/" \
+        "{{ .SrcDir }}/test-jig.kicad_pcb"
+
+required:
+  - gerbers/test-jig-F_Cu.gbr
+  - gerbers/test-jig-Edge_Cuts.gbr

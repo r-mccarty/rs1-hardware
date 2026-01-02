@@ -1,0 +1,38 @@
+# gitplm configuration for RS-1 Hardware
+# See: https://github.com/git-plm/gitplm
+
+partmaster_dir: database
+
+# IPN categories used in this project
+categories:
+  PCA: Printed Circuit Assemblies
+  PCB: Bare PCBs
+  ASY: Mechanical Assemblies
+  FIX: Test Fixtures
+  DOC: Documentation Packages
+  RES: Resistors
+  CAP: Capacitors
+  IND: Inductors
+  DIO: Diodes
+  LED: LEDs
+  TRN: Transistors
+  ICR: Voltage Regulators
+  ICL: Logic ICs
+  ICP: Processors/SoCs
+  ICM: Memory ICs
+  CON: Connectors
+  SEN: Sensors
+  CRY: Crystals/Oscillators
+  FUS: Fuses
+  MEC: Mechanical Parts
+
+# Default fields for BOM output
+bom_fields:
+  - IPN
+  - Description
+  - Manufacturer
+  - MPN
+  - LCSC
+  - Value
+  - Footprint
+  - Quantity

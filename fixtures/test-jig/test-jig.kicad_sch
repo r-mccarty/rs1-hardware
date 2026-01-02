@@ -1,0 +1,51 @@
+(kicad_sch
+  (version 20231120)
+  (generator "eeschema")
+  (generator_version "8.0")
+  (uuid "f0000000-0000-0000-0000-000000000001")
+  (paper "A4")
+  (title_block
+    (title "RS-1 Test Fixture")
+    (date "2025-01-02")
+    (rev "0.1")
+    (company "OpticWorks")
+    (comment 1 "Pogo-pin bed-of-nails test jig")
+    (comment 2 "Manufacturing validation fixture")
+  )
+  (lib_symbols)
+  (text "RS-1 TEST FIXTURE\n\nTest Points:\n- TP1: VCC_5V (power input)\n- TP2: VCC_3V3 (3.3V rail)\n- TP3: VCC_1V8 (1.8V rail)\n- TP4: GND (ground reference)\n- TP5: UART_TX (debug output)\n- TP6: UART_RX (debug input)\n- TP7: BOOT_SEL (boot mode)\n- TP8: RESET_N (reset)\n- TP9: LED_STATUS (status indicator)\n- TP10: I2C_SDA\n- TP11: I2C_SCL\n\nPogo Pin Specifications:\n- P75-E2 (0.74mm tip, 1.02mm body)\n- 2.54mm pitch grid\n- Spring force: 100g typical"
+    (exclude_from_sim no)
+    (at 30 40)
+    (effects
+      (font
+        (size 2 2)
+      )
+      (justify left)
+    )
+    (uuid "a0000000-0000-0000-0000-000000000002")
+  )
+  (text "POWER SECTION"
+    (exclude_from_sim no)
+    (at 30 120)
+    (effects
+      (font
+        (size 3 3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "b0000000-0000-0000-0000-000000000002")
+  )
+  (text "DEBUG INTERFACE"
+    (exclude_from_sim no)
+    (at 120 120)
+    (effects
+      (font
+        (size 3 3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "c0000000-0000-0000-0000-000000000002")
+  )
+)

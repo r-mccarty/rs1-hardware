@@ -1,0 +1,14 @@
+IPN,Description,Manufacturer,MPN,LCSC,Datasheet,Category
+ICP-001-0001,RV1106G3 SoC ARM Cortex-A7 1.2GHz NPU 1TOPS,Rockchip,RV1106G3,,https://www.rock-chips.com/,Processor
+SEN-001-0001,SC3336 3MP MIPI Camera Sensor 2304x1296,SmartSens,SC3336,,https://www.smartsenstech.com/,Sensor
+SEN-002-0001,LD2450 24GHz mmWave Radar Module,Hi-Link,HLK-LD2450,C5183564,https://www.hlktech.net/,Sensor
+ICM-001-0001,DDR3L 256MB SDRAM,Various,DDR3L-256MB,,Various,Memory
+ICR-001-0001,AP2112K-3.3V LDO 600mA,Diodes Inc,AP2112K-3.3TRG1,C51118,https://www.diodes.com/,Regulator
+ICR-002-0001,AP2112K-1.8V LDO 600mA,Diodes Inc,AP2112K-1.8TRG1,C59580,https://www.diodes.com/,Regulator
+ICR-003-0001,RT9013-1.2V LDO 500mA,Richtek,RT9013-12GB,C47773,https://www.richtek.com/,Regulator
+CON-001-0001,USB Type-C 16P SMD Connector,Korean Hroparts,TYPE-C-31-M-12,C165948,https://www.lcsc.com/,Connector
+CON-002-0001,FPC 24P 0.5mm Bottom Contact,Amphenol,F52R-24S-0.5SH,C262667,https://www.amphenol-cs.com/,Connector
+CON-003-0001,RJ45 100Base-T with Magnetics,Hanrun,HR911105A,C12074,https://www.lcsc.com/,Connector
+CON-004-0001,JST SH 4P 1.0mm Horizontal,JST,SM04B-SRSS-TB,C160404,https://www.jst.com/,Connector
+CRY-001-0001,Crystal 24MHz 10ppm 12pF,TXC,7V24000004,C341521,https://www.txc.com.tw/,Crystal
+CRY-002-0001,Crystal 25MHz 10ppm 12pF,TXC,7V25000004,C341522,https://www.txc.com.tw/,Crystal

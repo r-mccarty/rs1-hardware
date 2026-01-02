@@ -1,0 +1,5 @@
+IPN,Description,Manufacturer,MPN,LCSC,Interface,Voltage,Category
+SEN-001-0001,SC3336 3MP MIPI Camera Sensor,SmartSens,SC3336,,MIPI CSI-2 4-lane,1.8V/2.8V,Camera
+SEN-002-0001,LD2450 24GHz mmWave Radar Module,Hi-Link,HLK-LD2450,C5183564,UART 256kbps,5V,Radar
+SEN-003-0001,LTR-329ALS Ambient Light Sensor,Lite-On,LTR-329ALS-01,C424815,I2C,1.8V-3.3V,Light
+SEN-004-0001,BME280 Temp/Humidity/Pressure,Bosch,BME280,C92489,I2C/SPI,1.8V-3.6V,Environmental

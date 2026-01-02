@@ -1,0 +1,106 @@
+{
+    "meta": {
+        "version": 1
+    },
+    "name": "RS-1 Parts Library",
+    "description": "RS-1 Hardware Parts Database with LCSC sourcing",
+    "source": {
+        "type": "odbc",
+        "dsn": "",
+        "connection_string": "Driver=SQLite3;Database=${KIPRJMOD}/../database/parts.sqlite3"
+    },
+    "libraries": [
+        {
+            "name": "Resistors",
+            "table": "resistors",
+            "key": "IPN",
+            "symbols": "Device:R",
+            "footprints": "Resistor_SMD:R_${Package}_Metric",
+            "fields": [
+                {"column": "IPN", "name": "IPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Description", "name": "Description", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Value", "name": "Value", "visible_on_add": true, "visible_in_chooser": true},
+                {"column": "MPN", "name": "MPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "LCSC", "name": "LCSC", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Manufacturer", "name": "Manufacturer", "visible_on_add": false, "visible_in_chooser": false},
+                {"column": "Package", "name": "Package", "visible_on_add": false, "visible_in_chooser": true}
+            ],
+            "properties": {
+                "description": "Description",
+                "footprint_filters": "Resistor_SMD:R_${Package}*"
+            }
+        },
+        {
+            "name": "Capacitors",
+            "table": "capacitors",
+            "key": "IPN",
+            "symbols": "Device:C",
+            "footprints": "Capacitor_SMD:C_${Package}_Metric",
+            "fields": [
+                {"column": "IPN", "name": "IPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Description", "name": "Description", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Value", "name": "Value", "visible_on_add": true, "visible_in_chooser": true},
+                {"column": "MPN", "name": "MPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "LCSC", "name": "LCSC", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Voltage", "name": "Voltage", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Package", "name": "Package", "visible_on_add": false, "visible_in_chooser": true}
+            ],
+            "properties": {
+                "description": "Description",
+                "footprint_filters": "Capacitor_SMD:C_${Package}*"
+            }
+        },
+        {
+            "name": "ICs",
+            "table": "ics",
+            "key": "IPN",
+            "symbols": "${Symbol}",
+            "footprints": "${Footprint}",
+            "fields": [
+                {"column": "IPN", "name": "IPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Description", "name": "Description", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "MPN", "name": "MPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "LCSC", "name": "LCSC", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Manufacturer", "name": "Manufacturer", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Package", "name": "Package", "visible_on_add": false, "visible_in_chooser": true}
+            ],
+            "properties": {
+                "description": "Description"
+            }
+        },
+        {
+            "name": "Connectors",
+            "table": "connectors",
+            "key": "IPN",
+            "symbols": "${Symbol}",
+            "footprints": "${Footprint}",
+            "fields": [
+                {"column": "IPN", "name": "IPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Description", "name": "Description", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "MPN", "name": "MPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "LCSC", "name": "LCSC", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Pins", "name": "Pins", "visible_on_add": false, "visible_in_chooser": true}
+            ],
+            "properties": {
+                "description": "Description"
+            }
+        },
+        {
+            "name": "Sensors",
+            "table": "sensors",
+            "key": "IPN",
+            "symbols": "${Symbol}",
+            "footprints": "${Footprint}",
+            "fields": [
+                {"column": "IPN", "name": "IPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Description", "name": "Description", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "MPN", "name": "MPN", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "LCSC", "name": "LCSC", "visible_on_add": false, "visible_in_chooser": true},
+                {"column": "Interface", "name": "Interface", "visible_on_add": false, "visible_in_chooser": true}
+            ],
+            "properties": {
+                "description": "Description"
+            }
+        }
+    ]
+}
